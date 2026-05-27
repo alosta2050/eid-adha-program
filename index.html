@@ -1,1 +1,3399 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐑 برنامج عيد الأضحى المبارك - الأسري المتكامل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --dark-gold: #B8960C;
+            --green: #2E7D32;
+            --dark-green: #1B5E20;
+            --cream: #FFF8E7;
+            --brown: #5D4037;
+            --white: #FFFFFF;
+            --dark: #1a1a2e;
+            --accent: #E65100;
+            --light-green: #A5D6A7;
+            --rose: #E91E63;
+        }
 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--cream);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* ===== LOADING SCREEN ===== */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--dark-green), var(--dark));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loading-content {
+            text-align: center;
+            color: var(--gold);
+        }
+
+        .loading-sheep {
+            font-size: 80px;
+            animation: sheepBounce 1s ease-in-out infinite;
+        }
+
+        @keyframes sheepBounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-30px) scale(1.1); }
+        }
+
+        .loading-text {
+            font-size: 24px;
+            margin-top: 20px;
+            font-family: 'Amiri', serif;
+            animation: fadeInOut 1.5s ease-in-out infinite;
+        }
+
+        .loading-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .loading-dots span {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--gold);
+            animation: dotPulse 1.4s ease-in-out infinite;
+        }
+
+        .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes dotPulse {
+            0%, 80%, 100% { transform: scale(0); opacity: 0; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* ===== FLOATING PARTICLES ===== */
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            font-size: 20px;
+            animation: floatParticle linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes floatParticle {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 15px 40px;
+            background: rgba(30, 30, 46, 0.95);
+            backdrop-filter: blur(20px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 2px solid var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            padding: 8px 40px;
+            background: rgba(30, 30, 46, 0.98);
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--gold);
+            font-size: 22px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .nav-logo span {
+            font-size: 30px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 5px;
+            list-style: none;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background: var(--gold);
+            color: var(--dark);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            font-size: 24px;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 8px;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 30%, #0f3460 60%, #1a1a2e 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 100px 20px 60px;
+        }
+
+        .hero-bg-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(212,175,55,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(46,125,50,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 50% 80%, rgba(212,175,55,0.05) 0%, transparent 50%);
+        }
+
+        .hero-stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: twinkle 2s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold), var(--dark-gold));
+            color: var(--dark);
+            padding: 8px 30px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            animation: slideDown 1s ease-out;
+        }
+
+        .hero-icon {
+            font-size: 100px;
+            display: block;
+            margin-bottom: 20px;
+            animation: heroFloat 3s ease-in-out infinite;
+            filter: drop-shadow(0 0 30px rgba(212,175,55,0.5));
+        }
+
+        @keyframes heroFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero h1 {
+            font-family: 'Amiri', serif;
+            font-size: 60px;
+            color: var(--gold);
+            margin-bottom: 15px;
+            text-shadow: 0 0 50px rgba(212,175,55,0.3);
+            animation: slideDown 1s ease-out 0.2s both;
+            line-height: 1.3;
+        }
+
+        .hero h2 {
+            font-size: 28px;
+            color: var(--light-green);
+            margin-bottom: 20px;
+            font-weight: 300;
+            animation: slideDown 1s ease-out 0.4s both;
+        }
+
+        .hero-verse {
+            background: rgba(212,175,55,0.1);
+            border: 1px solid rgba(212,175,55,0.3);
+            border-radius: 15px;
+            padding: 20px 30px;
+            margin: 25px auto;
+            max-width: 700px;
+            animation: slideDown 1s ease-out 0.6s both;
+        }
+
+        .hero-verse p {
+            font-family: 'Amiri', serif;
+            color: var(--gold);
+            font-size: 22px;
+            line-height: 1.8;
+        }
+
+        .hero-verse .verse-ref {
+            color: var(--light-green);
+            font-size: 14px;
+            margin-top: 8px;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .hero-date {
+            color: rgba(255,255,255,0.7);
+            font-size: 18px;
+            margin: 20px 0;
+            animation: slideDown 1s ease-out 0.8s both;
+        }
+
+        .hero-date span {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+            animation: slideDown 1s ease-out 1s both;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold), var(--dark-gold));
+            color: var(--dark);
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212,175,55,0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--gold);
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            border: 2px solid var(--gold);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-secondary:hover {
+            background: var(--gold);
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--gold);
+            animation: bounce 2s infinite;
+            font-size: 30px;
+            z-index: 2;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-15px); }
+            60% { transform: translateX(-50%) translateY(-7px); }
+        }
+
+        /* ===== COUNTDOWN SECTION ===== */
+        .countdown-section {
+            background: linear-gradient(135deg, var(--dark-green), var(--green));
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .countdown-title {
+            color: var(--white);
+            font-size: 32px;
+            font-family: 'Amiri', serif;
+            margin-bottom: 10px;
+        }
+
+        .countdown-subtitle {
+            color: var(--light-green);
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .countdown-grid {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .countdown-item {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 25px 20px;
+            min-width: 120px;
+            border: 1px solid rgba(212,175,55,0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .countdown-item:hover {
+            transform: scale(1.05);
+        }
+
+        .countdown-number {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--gold);
+            display: block;
+            line-height: 1;
+        }
+
+        .countdown-label {
+            color: var(--white);
+            font-size: 16px;
+            margin-top: 8px;
+        }
+
+        /* ===== SECTION STYLES ===== */
+        .section {
+            padding: 80px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-icon {
+            font-size: 50px;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-family: 'Amiri', serif;
+            font-size: 42px;
+            color: var(--dark-green);
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            font-size: 18px;
+            color: var(--brown);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .section-divider {
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--gold), var(--dark-gold));
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+
+        /* ===== DAILY SCHEDULE ===== */
+        .schedule-section {
+            background: linear-gradient(180deg, var(--cream), #f5f0e0);
+        }
+
+        .schedule-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .schedule-tab {
+            padding: 12px 30px;
+            border: 2px solid var(--green);
+            border-radius: 50px;
+            background: transparent;
+            color: var(--green);
+            font-family: 'Tajawal', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .schedule-tab.active, .schedule-tab:hover {
+            background: var(--green);
+            color: var(--white);
+        }
+
+        .schedule-content {
+            display: none;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .schedule-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .timeline {
+            position: relative;
+            padding-right: 40px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            right: 15px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--gold), var(--green));
+            border-radius: 3px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 25px;
+            padding: 20px 25px;
+            background: var(--white);
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border-right: 4px solid var(--gold);
+        }
+
+        .timeline-item:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            right: -35px;
+            top: 25px;
+            width: 16px;
+            height: 16px;
+            background: var(--gold);
+            border-radius: 50%;
+            border: 3px solid var(--white);
+            box-shadow: 0 0 0 3px var(--gold);
+        }
+
+        .timeline-time {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--green), var(--dark-green));
+            color: var(--white);
+            padding: 4px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .timeline-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--dark-green);
+            margin-bottom: 5px;
+        }
+
+        .timeline-desc {
+            color: var(--brown);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .timeline-emoji {
+            font-size: 30px;
+            position: absolute;
+            left: 15px;
+            top: 15px;
+        }
+
+        /* ===== WORSHIP SECTION ===== */
+        .worship-section {
+            background: linear-gradient(135deg, #1a1a2e, #0f3460);
+            color: var(--white);
+        }
+
+        .worship-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .worship-card {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(212,175,55,0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .worship-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(to right, var(--gold), transparent);
+        }
+
+        .worship-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+            background: rgba(255,255,255,0.12);
+        }
+
+        .worship-icon {
+            font-size: 50px;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .worship-title {
+            font-size: 22px;
+            color: var(--gold);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .worship-text {
+            color: rgba(255,255,255,0.8);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .worship-hadith {
+            margin-top: 15px;
+            padding: 12px;
+            background: rgba(212,175,55,0.1);
+            border-radius: 10px;
+            font-family: 'Amiri', serif;
+            color: var(--gold);
+            font-size: 14px;
+            border-right: 3px solid var(--gold);
+        }
+
+        /* ===== ACTIVITIES SECTION ===== */
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .activity-card {
+            background: var(--white);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .activity-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .activity-header {
+            padding: 25px;
+            color: var(--white);
+            position: relative;
+        }
+
+        .activity-header.family { background: linear-gradient(135deg, #E91E63, #C2185B); }
+        .activity-header.kids { background: linear-gradient(135deg, #FF9800, #F57C00); }
+        .activity-header.teens { background: linear-gradient(135deg, #2196F3, #1565C0); }
+        .activity-header.elderly { background: linear-gradient(135deg, #4CAF50, #2E7D32); }
+        .activity-header.women { background: linear-gradient(135deg, #9C27B0, #7B1FA2); }
+        .activity-header.men { background: linear-gradient(135deg, #607D8B, #455A64); }
+
+        .activity-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(255,255,255,0.25);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        .activity-icon {
+            font-size: 45px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .activity-title {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .activity-body {
+            padding: 25px;
+        }
+
+        .activity-list {
+            list-style: none;
+        }
+
+        .activity-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+            color: var(--brown);
+            transition: all 0.3s ease;
+        }
+
+        .activity-list li:hover {
+            padding-right: 10px;
+            color: var(--dark-green);
+        }
+
+        .activity-list li:last-child {
+            border-bottom: none;
+        }
+
+        .activity-list li span {
+            font-size: 20px;
+        }
+
+        /* ===== COMPETITIONS ===== */
+        .competitions-section {
+            background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
+        }
+
+        .competitions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .competition-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .competition-card:hover {
+            transform: translateY(-5px) rotate(1deg);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .competition-number {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--gold), var(--accent));
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--white);
+            font-weight: 900;
+            font-size: 24px;
+            box-shadow: 0 5px 15px rgba(212,175,55,0.4);
+        }
+
+        .competition-emoji {
+            font-size: 60px;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .competition-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--dark-green);
+            margin-bottom: 10px;
+        }
+
+        .competition-desc {
+            color: var(--brown);
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .competition-prize {
+            background: linear-gradient(135deg, #FFF9C4, #FFF176);
+            padding: 10px 20px;
+            border-radius: 30px;
+            display: inline-block;
+            font-weight: 700;
+            color: var(--brown);
+            font-size: 14px;
+        }
+
+        .competition-age {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 4px 15px;
+            background: var(--light-green);
+            border-radius: 20px;
+            font-size: 12px;
+            color: var(--dark-green);
+            font-weight: 700;
+        }
+
+        /* ===== TAKBEER SECTION ===== */
+        .takbeer-section {
+            background: linear-gradient(135deg, var(--dark), #0f3460);
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .takbeer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .takbeer-text {
+            font-family: 'Amiri', serif;
+            font-size: 36px;
+            color: var(--gold);
+            line-height: 2;
+            text-shadow: 0 0 30px rgba(212,175,55,0.3);
+            animation: glowText 3s ease-in-out infinite;
+        }
+
+        @keyframes glowText {
+            0%, 100% { text-shadow: 0 0 30px rgba(212,175,55,0.3); }
+            50% { text-shadow: 0 0 60px rgba(212,175,55,0.6); }
+        }
+
+        .takbeer-btn {
+            margin-top: 30px;
+            background: linear-gradient(135deg, var(--gold), var(--accent));
+            color: var(--white);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 20px;
+            font-weight: 700;
+            font-family: 'Tajawal', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .takbeer-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(212,175,55,0.4);
+        }
+
+        .takbeer-btn.playing {
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        /* ===== RECIPES SECTION ===== */
+        .recipes-section {
+            background: linear-gradient(180deg, #EFEBE9, #D7CCC8);
+        }
+
+        .recipes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .recipe-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .recipe-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(to right, var(--gold), var(--accent));
+        }
+
+        .recipe-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .recipe-icon {
+            font-size: 60px;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .recipe-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--dark-green);
+            margin-bottom: 8px;
+        }
+
+        .recipe-desc {
+            font-size: 14px;
+            color: var(--brown);
+            line-height: 1.6;
+        }
+
+        .recipe-time {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 12px;
+            padding: 5px 15px;
+            background: #FFF3E0;
+            border-radius: 20px;
+            font-size: 13px;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* ===== QUIZ SECTION ===== */
+        .quiz-section {
+            background: linear-gradient(135deg, #E8EAF6, #C5CAE9);
+        }
+
+        .quiz-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .quiz-progress {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .quiz-progress-bar {
+            flex: 1;
+            height: 8px;
+            background: #E0E0E0;
+            border-radius: 4px;
+            margin: 0 15px;
+            overflow: hidden;
+        }
+
+        .quiz-progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--green), var(--gold));
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .quiz-question {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--dark-green);
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .quiz-option {
+            padding: 15px 20px;
+            border: 2px solid #E0E0E0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Tajawal', sans-serif;
+            background: none;
+            width: 100%;
+            text-align: right;
+        }
+
+        .quiz-option:hover {
+            border-color: var(--green);
+            background: rgba(46,125,50,0.05);
+        }
+
+        .quiz-option.correct {
+            border-color: var(--green);
+            background: rgba(46,125,50,0.1);
+            color: var(--dark-green);
+        }
+
+        .quiz-option.wrong {
+            border-color: #F44336;
+            background: rgba(244,67,54,0.1);
+            color: #F44336;
+        }
+
+        .quiz-option-letter {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .quiz-result {
+            text-align: center;
+            display: none;
+        }
+
+        .quiz-result-icon {
+            font-size: 80px;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .quiz-score {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--green);
+        }
+
+        .quiz-next-btn {
+            margin-top: 20px;
+            background: linear-gradient(135deg, var(--green), var(--dark-green));
+            color: var(--white);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .quiz-next-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* ===== GREETING CARD SECTION ===== */
+        .greeting-section {
+            background: linear-gradient(135deg, #FCE4EC, #F8BBD0);
+            padding: 80px 20px;
+        }
+
+        .greeting-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .greeting-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .greeting-card:hover {
+            transform: scale(1.03);
+        }
+
+        .greeting-card-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.05;
+            font-size: 150px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .greeting-card-emoji {
+            font-size: 50px;
+            display: block;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .greeting-card-text {
+            font-family: 'Amiri', serif;
+            font-size: 22px;
+            color: var(--dark-green);
+            line-height: 1.8;
+            position: relative;
+            z-index: 1;
+        }
+
+        .greeting-share-btn {
+            margin-top: 15px;
+            background: linear-gradient(135deg, var(--green), var(--dark-green));
+            color: var(--white);
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .greeting-share-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* ===== TIPS SECTION ===== */
+        .tips-section {
+            background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tip-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--green);
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .tip-icon {
+            font-size: 40px;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .tip-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--dark-green);
+            margin-bottom: 10px;
+        }
+
+        .tip-text {
+            color: var(--brown);
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        /* ===== ADHKAR SECTION ===== */
+        .adhkar-section {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: var(--white);
+        }
+
+        .adhkar-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .adhkar-card {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(212,175,55,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .adhkar-card:hover {
+            border-color: var(--gold);
+        }
+
+        .adhkar-text {
+            font-family: 'Amiri', serif;
+            font-size: 22px;
+            color: var(--gold);
+            line-height: 2;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .adhkar-ref {
+            text-align: center;
+            color: rgba(255,255,255,0.6);
+            font-size: 13px;
+        }
+
+        .adhkar-counter {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .adhkar-count-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), var(--dark-gold));
+            border: none;
+            color: var(--dark);
+            font-size: 24px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .adhkar-count-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .adhkar-count-display {
+            font-size: 36px;
+            font-weight: 900;
+            color: var(--gold);
+            min-width: 60px;
+            text-align: center;
+        }
+
+        /* ===== FAMILY CHALLENGE ===== */
+        .challenge-section {
+            background: linear-gradient(135deg, #FFF8E1, #FFECB3);
+        }
+
+        .challenge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .challenge-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .challenge-card:hover {
+            transform: translateY(-5px) rotate(2deg);
+        }
+
+        .challenge-card.completed {
+            border: 3px solid var(--green);
+        }
+
+        .challenge-card.completed::after {
+            content: '✅';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 25px;
+        }
+
+        .challenge-emoji {
+            font-size: 50px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .challenge-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark-green);
+            margin-bottom: 8px;
+        }
+
+        .challenge-desc {
+            font-size: 13px;
+            color: var(--brown);
+            line-height: 1.6;
+        }
+
+        .challenge-points {
+            display: inline-block;
+            margin-top: 10px;
+            background: linear-gradient(135deg, var(--gold), var(--dark-gold));
+            color: var(--dark);
+            padding: 4px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        /* ===== SCORE BOARD ===== */
+        .scoreboard {
+            max-width: 500px;
+            margin: 40px auto 0;
+            background: var(--white);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .scoreboard-title {
+            text-align: center;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--dark-green);
+            margin-bottom: 20px;
+        }
+
+        .score-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .score-rank {
+            font-size: 24px;
+            width: 40px;
+            text-align: center;
+        }
+
+        .score-name {
+            flex: 1;
+            font-weight: 700;
+            color: var(--dark-green);
+        }
+
+        .score-points {
+            font-weight: 900;
+            color: var(--gold);
+            font-size: 20px;
+        }
+
+        /* ===== MEMORIES SECTION ===== */
+        .memories-section {
+            background: linear-gradient(135deg, #E1F5FE, #B3E5FC);
+        }
+
+        .memory-prompt {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .memory-textarea {
+            width: 100%;
+            min-height: 150px;
+            border: 2px solid #E0E0E0;
+            border-radius: 15px;
+            padding: 20px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 16px;
+            resize: vertical;
+            margin: 20px 0;
+            transition: border-color 0.3s ease;
+        }
+
+        .memory-textarea:focus {
+            outline: none;
+            border-color: var(--green);
+        }
+
+        .memory-saved {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .memory-item {
+            background: #f9f9f9;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 10px;
+            text-align: right;
+            border-right: 4px solid var(--green);
+        }
+
+        /* ===== DUA SECTION ===== */
+        .dua-section {
+            background: linear-gradient(135deg, #F3E5F5, #E1BEE7);
+        }
+
+        .dua-carousel {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .dua-card-carousel {
+            background: var(--white);
+            border-radius: 25px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .dua-text {
+            font-family: 'Amiri', serif;
+            font-size: 24px;
+            color: var(--dark-green);
+            line-height: 2;
+            margin-bottom: 15px;
+        }
+
+        .dua-source {
+            color: var(--brown);
+            font-size: 14px;
+        }
+
+        .dua-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .dua-nav-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 2px solid var(--green);
+            background: var(--white);
+            color: var(--green);
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dua-nav-btn:hover {
+            background: var(--green);
+            color: var(--white);
+        }
+
+        /* ===== GALLERY SECTION ===== */
+        .gallery-section {
+            background: var(--cream);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, var(--green), var(--dark-green));
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--white);
+            font-size: 60px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-item:nth-child(2) { background: linear-gradient(135deg, #E91E63, #C2185B); }
+        .gallery-item:nth-child(3) { background: linear-gradient(135deg, #FF9800, #F57C00); }
+        .gallery-item:nth-child(4) { background: linear-gradient(135deg, #2196F3, #1565C0); }
+        .gallery-item:nth-child(5) { background: linear-gradient(135deg, #9C27B0, #7B1FA2); }
+        .gallery-item:nth-child(6) { background: linear-gradient(135deg, #009688, #00695C); }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-item-text {
+            font-size: 14px;
+            margin-top: 10px;
+            font-weight: 700;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: linear-gradient(135deg, var(--dark), #0f3460);
+            color: var(--white);
+            padding: 60px 20px 30px;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-takbeer {
+            font-family: 'Amiri', serif;
+            font-size: 28px;
+            color: var(--gold);
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .footer-greeting {
+            font-size: 20px;
+            color: var(--light-green);
+            margin-bottom: 30px;
+        }
+
+        .footer-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .footer-social a {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            background: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        .footer-share {
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+        }
+
+        .footer-share p {
+            margin-bottom: 15px;
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .share-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .share-btn {
+            padding: 10px 20px;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: var(--white);
+        }
+
+        .share-btn.whatsapp { background: #25D366; }
+        .share-btn.twitter { background: #1DA1F2; }
+        .share-btn.telegram { background: #0088cc; }
+        .share-btn.copy { background: var(--gold); color: var(--dark); }
+
+        .share-btn:hover { transform: scale(1.05); }
+
+        .footer-copyright {
+            color: rgba(255,255,255,0.5);
+            font-size: 14px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+        }
+
+        /* ===== BACK TO TOP ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--gold), var(--dark-gold));
+            color: var(--dark);
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(212,175,55,0.4);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+        }
+
+        /* ===== CONFETTI ===== */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            top: -10px;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 10px 15px;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                right: 0;
+                width: 100%;
+                background: rgba(30,30,46,0.98);
+                flex-direction: column;
+                padding: 20px;
+                border-bottom: 2px solid var(--gold);
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .nav-links a {
+                padding: 12px 20px;
+                text-align: center;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero h2 {
+                font-size: 20px;
+            }
+
+            .hero-icon {
+                font-size: 70px;
+            }
+
+            .hero-verse p {
+                font-size: 18px;
+            }
+
+            .section-title {
+                font-size: 30px;
+            }
+
+            .takbeer-text {
+                font-size: 24px;
+            }
+
+            .countdown-item {
+                min-width: 80px;
+                padding: 15px;
+            }
+
+            .countdown-number {
+                font-size: 32px;
+            }
+
+            .timeline {
+                padding-right: 30px;
+            }
+
+            .quiz-container {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .schedule-tabs {
+                gap: 5px;
+            }
+
+            .schedule-tab {
+                padding: 8px 16px;
+                font-size: 13px;
+            }
+        }
+
+        /* ===== ANIMATIONS ON SCROLL ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== SPECIAL EFFECTS ===== */
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(212,175,55,0.1), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        /* ===== EID SUNNAH SECTION ===== */
+        .sunnah-section {
+            background: linear-gradient(180deg, #FFF8E1, #FFF3E0);
+        }
+
+        .sunnah-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .sunnah-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border-bottom: 3px solid var(--gold);
+        }
+
+        .sunnah-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .sunnah-num {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: var(--gold);
+            color: var(--dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 900;
+            margin: 0 auto 12px;
+        }
+
+        .sunnah-icon {
+            font-size: 40px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .sunnah-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--dark-green);
+            margin-bottom: 5px;
+        }
+
+        .sunnah-desc {
+            font-size: 13px;
+            color: var(--brown);
+            line-height: 1.6;
+        }
+
+        /* Notification Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--dark-green);
+            color: var(--white);
+            padding: 15px 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            z-index: 9999;
+            transform: translateX(120%);
+            transition: transform 0.5s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LOADING SCREEN -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-sheep">🐑</div>
+            <div class="loading-text">جاري تحضير برنامج العيد...</div>
+            <div class="loading-dots">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- FLOATING PARTICLES -->
+    <div class="particles-container" id="particles"></div>
+
+    <!-- CONFETTI CONTAINER -->
+    <div class="confetti-container" id="confetti"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="nav-logo">
+            <span>🕌</span>
+            عيد الأضحى المبارك
+        </a>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#hero" class="active">الرئيسية</a></li>
+            <li><a href="#schedule">البرنامج</a></li>
+            <li><a href="#worship">العبادات</a></li>
+            <li><a href="#activities">الأنشطة</a></li>
+            <li><a href="#competitions">المسابقات</a></li>
+            <li><a href="#quiz">اختبر معلوماتك</a></li>
+            <li><a href="#challenges">التحديات</a></li>
+            <li><a href="#recipes">المطبخ</a></li>
+            <li><a href="#greetings">التهاني</a></li>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-pattern"></div>
+        <div class="hero-stars" id="heroStars"></div>
+        <div class="hero-content">
+            <div class="hero-badge">🌙 ١٤٤٦ هـ - ٢٠٢٥ م</div>
+            <span class="hero-icon">🐑</span>
+            <h1>عيد الأضحى المبارك</h1>
+            <h2>✨ البرنامج الأسري المتكامل ✨</h2>
+            
+            <div class="hero-verse">
+                <p>﴿ إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ ۝ فَصَلِّ لِرَبِّكَ وَانْحَرْ ﴾</p>
+                <div class="verse-ref">سورة الكوثر</div>
+            </div>
+
+            <div class="hero-date">
+                أيام مباركة مليئة بـ <span>الفرح</span> و <span>العبادة</span> و <span>صلة الرحم</span>
+            </div>
+
+            <div class="hero-buttons">
+                <a href="#schedule" class="btn-primary">📋 استعرض البرنامج</a>
+                <a href="#competitions" class="btn-secondary">🏆 المسابقات</a>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator">⬇️</div>
+    </section>
+
+    <!-- COUNTDOWN -->
+    <section class="countdown-section" id="countdown">
+        <h2 class="countdown-title">⏰ العد التنازلي لصلاة العيد</h2>
+        <p class="countdown-subtitle">استعدوا لأجمل أيام السنة</p>
+        <div class="countdown-grid">
+            <div class="countdown-item">
+                <span class="countdown-number" id="days">00</span>
+                <div class="countdown-label">يوم</div>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-number" id="hours">00</span>
+                <div class="countdown-label">ساعة</div>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-number" id="minutes">00</span>
+                <div class="countdown-label">دقيقة</div>
+            </div>
+            <div class="countdown-item">
+                <span class="countdown-number" id="seconds">00</span>
+                <div class="countdown-label">ثانية</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TAKBEER SECTION -->
+    <section class="takbeer-section">
+        <div class="takbeer-content">
+            <div class="takbeer-text">
+                اللهُ أَكْبَرُ اللهُ أَكْبَرُ اللهُ أَكْبَرُ<br>
+                لَا إِلَهَ إِلَّا اللهُ<br>
+                اللهُ أَكْبَرُ اللهُ أَكْبَرُ<br>
+                وَلِلَّهِ الْحَمْدُ
+            </div>
+            <button class="takbeer-btn" id="takbeerBtn" onclick="toggleTakbeer()">
+                🔊 تشغيل التكبيرات
+            </button>
+        </div>
+    </section>
+
+    <!-- SUNNAH SECTION -->
+    <section class="section sunnah-section" id="sunnah">
+        <div class="section-header">
+            <span class="section-icon">📿</span>
+            <h2 class="section-title">سنن عيد الأضحى</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">اتبع سنة النبي ﷺ في هذا اليوم المبارك</p>
+        </div>
+        <div class="sunnah-grid">
+            <div class="sunnah-card reveal">
+                <div class="sunnah-num">1</div>
+                <span class="sunnah-icon">🌅</span>
+                <div class="sunnah-title">التبكير لصلاة العيد</div>
+                <div class="sunnah-desc">الاستعداد والخروج مبكراً لصلاة العيد</div>
+            </div>
+            <div class="sunnah-card reveal">
+                <div class="sunnah-num">2</div>
+                <span class="sunnah-icon">🚿</span>
+                <div class="sunnah-title">الاغتسال والتطيب</div>
+                <div class="sunnah-desc">الاغتسال ولبس أحسن الثياب والتطيب</div>
+            </div>
+            <div class="sunnah-card reveal">
+                <div class="sunnah-num">3</div>
+                <span class="sunnah-icon">🚶</span>
+                <div class="sunnah-title">المشي لمصلى العيد</div>
+                <div class="sunnah-desc">الذهاب ماشياً ومخالفة الطريق في الرجوع</div>
+            </div>
+            <div class="sunnah-card reveal">
+                <div class="sunnah-num">4</div>
+                <span class="sunnah-icon">🤲</span>
+                <div class="sunnah-title">تأخير الأكل</div>
+                <div class="sunnah-desc">عدم الأكل حتى يرجع من الصلاة ليأكل من أضحيته</div>
+            </div>
+            <div class="sunnah-card reveal">
+                <div class="sunnah-num">5</div>
+                <span class="sunnah-icon">🗣️</span>
+                <div class="sunnah-title">التكبير</div>
+                <div class="sunnah-desc">التكبير في الطريق إلى المصلى وحتى تبدأ الخطبة</div>
+            </div>
+            <div class="sunnah-card reveal">
+                <div class="sunnah-num">6</div>
+                <span class="sunnah-icon">🤝</span>
+                <div class="sunnah-title">التهنئة</div>
+                <div class="sunnah-desc">تقبّل الله منا ومنكم</div>
+            </div>
+            <div class="sunnah-card reveal">
+                <div class="sunnah-num">7</div>
+                <span class="sunnah-icon">🐑</span>
+                <div class="sunnah-title">الأضحية</div>
+                <div class="sunnah-desc">ذبح الأضحية بعد صلاة العيد</div>
+            </div>
+            <div class="sunnah-card reveal">
+                <div class="sunnah-num">8</div>
+                <span class="sunnah-icon">👨‍👩‍👧‍👦</span>
+                <div class="sunnah-title">صلة الأرحام</div>
+                <div class="sunnah-desc">زيارة الأهل والأقارب وإدخال السرور عليهم</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DAILY SCHEDULE -->
+    <section class="section schedule-section" id="schedule">
+        <div class="section-header">
+            <span class="section-icon">📋</span>
+            <h2 class="section-title">البرنامج اليومي للعيد</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">برنامج متكامل لأيام العيد الثلاثة</p>
+        </div>
+
+        <div class="schedule-tabs">
+            <button class="schedule-tab active" onclick="showDay(1)">🌟 اليوم الأول</button>
+            <button class="schedule-tab" onclick="showDay(2)">⭐ اليوم الثاني</button>
+            <button class="schedule-tab" onclick="showDay(3)">✨ اليوم الثالث</button>
+        </div>
+
+        <!-- DAY 1 -->
+        <div class="schedule-content active" id="day1">
+            <div class="timeline">
+                <div class="timeline-item reveal">
+                    <span class="timeline-emoji">🌅</span>
+                    <span class="timeline-time">5:00 صباحاً</span>
+                    <div class="timeline-title">صلاة الفجر والتكبيرات</div>
+                    <div class="timeline-desc">صلاة الفجر جماعة ثم التكبيرات المطلقة، والاستعداد والاغتسال ولبس أجمل الثياب</div>
+                </div>
+                <div class="timeline-item reveal">
+                    <span class="timeline-emoji">🕌</span>
+                    <span class="timeline-time">6:00 صباحاً</span>
+                    <div class="timeline-title">صلاة العيد</div>
+                    <div class="timeline-desc">التوجه لمصلى العيد مع الأسرة، والتكبير في الطريق، وسماع الخطبة</div>
+                </div>
+                <div class="timeline-item reveal">
+                    <span class="timeline-emoji">🤝</span>
+                    <span class="timeline-time">7:00 صباحاً</span>
+                    <div class="timeline-title">التهاني والمعايدة</div>
+                    <div class="timeline-desc">تبادل التهاني مع الأهل والجيران "تقبل الله منا ومنكم" والاتصال بالأقارب البعيدين</div>
+                </div>
+                <div class="timeline-item reveal">
+                    <span class="timeline-emoji">🐑</span>
+                    <span class="timeline-time">8:00 صباحاً</span>
+                    <div class="timeline-title">ذبح الأضحية</div>
+                    <div class="timeline-desc">ذبح الأضحية وتوزيعها: ثلث للأهل، وثلث للأقارب، وثلث للفقراء</div>
+                </div>
+                <div class="timeline-item reveal">
+                    <span class="timeline-emoji">🍖</span>
+                    <span class="timeline-time">10:00 صباحاً</span>
+                    <div class="timeline-title">إفطار العيد الكبير</div>
+                    <div class="timeline-desc">إفطار عائلي بلحم الأضحية مع التمر واللبن وأطباق العيد المميزة</div>
+                </div>
+                <div class="timeline-item reveal">
+                    <span class="timeline-emoji">👨‍👩‍👧‍👦</span>
+                    <span class="timeline-time">11:00 صباحاً</span>
+                    <div class="timeline-title">جلسة عائلية وهدايا</div>
+                    <div class="timeline-desc">توزيع العيديات والهدايا على الأطفال، وألعاب جماعية عائلية ممتعة</div>
+                </div>
+                <div class="timeline-item reveal">
+                    <span class="timeline-emoji">🏠</span>
+                    <span class="timeline-time">1:00 ظهراً</span>
+                    <div class="timeline-title">زيارة الأجداد والأقارب</div>
+                    <div class="timeline-desc">صلة الأرحام وزيارة كبار السن وإدخال السرور عليهم</div>
+                </div>
+                <div class="timeline-item reveal">
+                    <span class="timeline-emoji">😴</span>
+                    <span class="timeline-time">3:00 عصراً</span>
+                    <div class="timeline-title">استراحة وقيلولة</div>
+                    <div class="timeline-desc">راحة بعد الغداء وقيلولة قصيرة لتجديد النشاط</div>
+                </div>
+                <div class="timeline-item reveal">
+                    <span class="timeline-emoji">🎮</span>
+                    <span class="timeline-time">5:00 عصراً</span>
+                    <div class="timeline-title">وقت الترفيه والألعاب</div>
+                    <div class="timeline-desc">مسابقات عائلية، ألعاب حركية، ومنافسات ممتعة للجميع</div>
+                </div>
+                <div class="timeline-item reveal">
+                    <span class="timeline-emoji">🌙</span>
+                    <span class="timeline-time">8:00 مساءً</span>
+                    <div class="timeline-title">سهرة العيد العائلية</div>
+                    <div class="timeline-desc">حلويات العيد، قصص وذكريات العيد، ومسابقة ثقافية عائلية</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DAY 2 -->
+        <div class="schedule-content" id="day2">
+            <div class="timeline">
+                <div class="timeline-item reveal">
+                    <span class="timeline-emoji">🌅</span>
+                    <span class="timeline-time">5:30 صباحاً</span>
+                    <div class="timeline-title">صلاة الفجر والأذكار</div>
+                    <div class="timeline-desc">صلاة الفجر مع أذكار الصباح والتكبيرات</div>
+                </div>
+                <div class="timeline-item reveal">
+                    <span class="timeline-emoji">🏊</span>
+                    <span class="timeline-time">9:00 صباحاً</span>
+                    <div class="timeline-title">رحلة عائلية</div>
+                    <div class="timeline-desc">نزهة في الحديقة أو رحلة عائلية لمكان مميز</div>
+                </div>
+                <div class="timeline-item reveal">
+                    <span class="timeline-emoji">🎨</span>
+                    <span class="timeline-time">11:00 صباحاً</span>
+                    <div class="timeline-title">ورشة فنية للأطفال</div>
+                    <div class="timeline-desc">رسم وتلوين وأعمال يدوية بموضوع العيد</div>
+                </div>
+                <div class="timeline-item reveal">
+                    <span class="timeline-emoji">🍗</span>
+                    <span class="timeline-time">1:00 ظهراً</span>
+                    <div class="timeline-title">غداء جماعي عائلي</div>
+                    <div class="timeline-desc">تجمع العائلة الكبيرة على مائدة واحدة</div>
+                </div>
+                <div class="timeline-item reveal">
+                    <span class="timeline-emoji">🏆</span>
+                    <span class="timeline-time">4:00 عصراً</span>
+                    <div class="timeline-title">بطولة الألعاب العائلية</div>
+                    <div class="timeline-desc">مسابقات رياضية وذهنية بين أفراد العائلة مع جوائز</div>
+                </div>
+                <div class="timeline-item reveal">
+                    <span class="timeline-emoji">📱</span>
+                    <span class="timeline-time">6:00 مساءً</span>
+                    <div class="timeline-title">مكالمات الأقارب</div>
+                    <div class="timeline-desc">الاتصال بالأقارب البعيدين والمعايدة عليهم</div>
+                </div>
+                <div class="timeline-item reveal">
+                    <span class="timeline-emoji">🎬</span>
+                    <span class="timeline-time">8:30 مساءً</span>
+                    <div class="timeline-title">سينما العائلة</div>
+                    <div class="timeline-desc">مشاهدة فيلم أو برنامج عائلي مع الفشار والحلويات</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DAY 3 -->
+        <div class="schedule-content" id="day3">
+            <div class="timeline">
+                <div class="timeline-item reveal">
+                    <span class="timeline-emoji">🌅</span>
+                    <span class="timeline-time">5:30 صباحاً</span>
+                    <div class="timeline-title">صلاة الفجر والتكبيرات</div>
+                    <div class="timeline-desc">آخر أيام التكبيرات المباركة</div>
+                </div>
+                <div class="timeline-item reveal">
+                    <span class="timeline-emoji">🎁</span>
+                    <span class="timeline-time">9:00 صباحاً</span>
+                    <div class="timeline-title">زيارة الأيتام والمحتاجين</div>
+                    <div class="timeline-desc">توزيع الهدايا واللحوم على الأيتام والمحتاجين</div>
+                </div>
+                <div class="timeline-item reveal">
+                    <span class="timeline-emoji">📸</span>
+                    <span class="timeline-time">11:00 صباحاً</span>
+                    <div class="timeline-title">جلسة تصوير عائلية</div>
+                    <div class="timeline-desc">توثيق ذكريات العيد بصور عائلية جميلة</div>
+                </div>
+                <div class="timeline-item reveal">
+                    <span class="timeline-emoji">🍽️</span>
+                    <span class="timeline-time">1:00 ظهراً</span>
+                    <div class="timeline-title">عزيمة ختام العيد</div>
+                    <div class="timeline-desc">وليمة ختامية مع الأهل والأصدقاء</div>
+                </div>
+                <div class="timeline-item reveal">
+                    <span class="timeline-emoji">🎯</span>
+                    <span class="timeline-time">4:00 عصراً</span>
+                    <div class="timeline-title">ختام المسابقات وتوزيع الجوائز</div>
+                    <div class="timeline-desc">إعلان الفائزين في جميع المسابقات وتوزيع الجوائز الكبرى</div>
+                </div>
+                <div class="timeline-item reveal">
+                    <span class="timeline-emoji">📝</span>
+                    <span class="timeline-time">7:00 مساءً</span>
+                    <div class="timeline-title">كتابة الذكريات</div>
+                    <div class="timeline-desc">كل فرد يكتب أجمل لحظات العيد وأمنيات العام القادم</div>
+                </div>
+                <div class="timeline-item reveal">
+                    <span class="timeline-emoji">🤲</span>
+                    <span class="timeline-time">9:00 مساءً</span>
+                    <div class="timeline-title">ختام بالدعاء</div>
+                    <div class="timeline-desc">جلسة دعاء عائلية وختام أيام العيد المباركة</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WORSHIP SECTION -->
+    <section class="section worship-section" id="worship">
+        <div class="section-header">
+            <span class="section-icon">🕌</span>
+            <h2 class="section-title" style="color: var(--gold);">البرنامج العبادي</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle" style="color: rgba(255,255,255,0.7);">أعمال عبادية مباركة في أيام العيد</p>
+        </div>
+
+        <div class="worship-grid">
+            <div class="worship-card reveal">
+                <span class="worship-icon">📖</span>
+                <h3 class="worship-title">تلاوة القرآن</h3>
+                <p class="worship-text">ختمة عائلية: كل فرد يقرأ جزءاً يومياً، مع مسابقة أجمل تلاوة للأطفال</p>
+                <div class="worship-hadith">﴿ إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ ﴾</div>
+            </div>
+            <div class="worship-card reveal">
+                <span class="worship-icon">🤲</span>
+                <h3 class="worship-title">الدعاء الجماعي</h3>
+                <p class="worship-text">جلسة دعاء عائلية بعد كل صلاة، يدعو كل فرد بدعوة للأسرة</p>
+                <div class="worship-hadith">"الدعاء هو العبادة" - رواه الترمذي</div>
+            </div>
+            <div class="worship-card reveal">
+                <span class="worship-icon">💰</span>
+                <h3 class="worship-title">الصدقة</h3>
+                <p class="worship-text">صندوق صدقة العائلة: يشارك كل فرد بمبلغ، ويُوزع على المحتاجين</p>
+                <div class="worship-hadith">"الصدقة تطفئ غضب الرب" - رواه الترمذي</div>
+            </div>
+            <div class="worship-card reveal">
+                <span class="worship-icon">📿</span>
+                <h3 class="worship-title">الأذكار</h3>
+                <p class="worship-text">تحدي الأذكار: من يحافظ على أذكار الصباح والمساء طوال أيام العيد</p>
+                <div class="worship-hadith">"ألا أنبئكم بخير أعمالكم... ذكر الله" - رواه الترمذي</div>
+            </div>
+            <div class="worship-card reveal">
+                <span class="worship-icon">🕋</span>
+                <h3 class="worship-title">التكبيرات</h3>
+                <p class="worship-text">المحافظة على التكبيرات المقيدة بعد الصلوات والمطلقة في كل وقت</p>
+                <div class="worship-hadith">"ما من أيام أعظم عند الله من أيام العشر" - رواه أحمد</div>
+            </div>
+            <div class="worship-card reveal">
+                <span class="worship-icon">👥</span>
+                <h3 class="worship-title">صلة الرحم</h3>
+                <p class="worship-text">وضع قائمة بجميع الأقارب والتأكد من زيارتهم أو الاتصال بهم</p>
+                <div class="worship-hadith">"من أحب أن يُبسط له في رزقه فليصل رحمه" - متفق عليه</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACTIVITIES SECTION -->
+    <section class="section" id="activities">
+        <div class="section-header">
+            <span class="section-icon">🎉</span>
+            <h2 class="section-title">أنشطة لكل الأسرة</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">برامج ترفيهية متنوعة تناسب جميع الفئات العمرية</p>
+        </div>
+
+        <div class="activities-grid">
+            <!-- KIDS -->
+            <div class="activity-card reveal">
+                <div class="activity-header kids">
+                    <span class="activity-badge">3-10 سنوات</span>
+                    <span class="activity-icon">🧒</span>
+                    <h3 class="activity-title">ركن الأطفال</h3>
+                </div>
+                <div class="activity-body">
+                    <ul class="activity-list">
+                        <li><span>🎨</span> مسابقة تلوين خروف العيد</li>
+                        <li><span>🏃</span> لعبة البحث عن الكنز</li>
+                        <li><span>🎈</span> بالونات وزينة العيد</li>
+                        <li><span>🧩</span> ألغاز وأحاجي ممتعة</li>
+                        <li><span>🎭</span> مسرح عرائس إسلامي</li>
+                        <li><span>📚</span> قصة النبي إبراهيم عليه السلام</li>
+                        <li><span>🎁</span> كيس مفاجآت لكل طفل</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- TEENS -->
+            <div class="activity-card reveal">
+                <div class="activity-header teens">
+                    <span class="activity-badge">11-17 سنة</span>
+                    <span class="activity-icon">👦</span>
+                    <h3 class="activity-title">ركن الشباب</h3>
+                </div>
+                <div class="activity-body">
+                    <ul class="activity-list">
+                        <li><span>🎮</span> بطولة ألعاب إلكترونية</li>
+                        <li><span>⚽</span> دوري كرة القدم العائلي</li>
+                        <li><span>📱</span> تحدي أفضل تصوير للعيد</li>
+                        <li><span>🧠</span> مسابقة المعلومات العامة</li>
+                        <li><span>🎤</span> مسابقة الأناشيد</li>
+                        <li><span>🏹</span> تحدي الرماية بالأسهم</li>
+                        <li><span>📝</span> مسابقة أجمل تعبير عن العيد</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- FAMILY -->
+            <div class="activity-card reveal">
+                <div class="activity-header family">
+                    <span class="activity-badge">جميع الأعمار</span>
+                    <span class="activity-icon">👨‍👩‍👧‍👦</span>
+                    <h3 class="activity-title">أنشطة عائلية</h3>
+                </div>
+                <div class="activity-body">
+                    <ul class="activity-list">
+                        <li><span>🎲</span> ليلة الألعاب اللوحية</li>
+                        <li><span>🍳</span> مسابقة الطبخ العائلية</li>
+                        <li><span>📸</span> جلسة تصوير عائلية</li>
+                        <li><span>🌳</span> نزهة في الحديقة</li>
+                        <li><span>🎬</span> سينما العيد المنزلية</li>
+                        <li><span>📖</span> مسابقة حفظ القرآن</li>
+                        <li><span>🎁</span> تبادل الهدايا المفاجئة</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- WOMEN -->
+            <div class="activity-card reveal">
+                <div class="activity-header women">
+                    <span class="activity-badge">الأمهات والبنات</span>
+                    <span class="activity-icon">👩</span>
+                    <h3 class="activity-title">ركن النساء</h3>
+                </div>
+                <div class="activity-body">
+                    <ul class="activity-list">
+                        <li><span>🍰</span> ورشة حلويات العيد</li>
+                        <li><span>💐</span> تنسيق زهور وزينة</li>
+                        <li><span>🧕</span> جلسة علمية وتذكير</li>
+                        <li><span>☕</span> حفل شاي العيد</li>
+                        <li><span>🎀</span> ورشة تغليف هدايا</li>
+                        <li><span>📱</span> مسابقة أجمل طبق عيد</li>
+                        <li><span>💄</span> ورشة عناية وجمال</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- MEN -->
+            <div class="activity-card reveal">
+                <div class="activity-header men">
+                    <span class="activity-badge">الآباء والأبناء</span>
+                    <span class="activity-icon">👨</span>
+                    <h3 class="activity-title">ركن الرجال</h3>
+                </div>
+                <div class="activity-body">
+                    <ul class="activity-list">
+                        <li><span>🐑</span> المشاركة في الذبح</li>
+                        <li><span>🏋️</span> تحدي رياضي</li>
+                        <li><span>♟️</span> بطولة شطرنج</li>
+                        <li><span>🎯</span> مسابقة رماية</li>
+                        <li><span>🏕️</span> رحلة برية</li>
+                        <li><span>📚</span> حلقة علم ومذاكرة</li>
+                        <li><span>🔥</span> شواء وطهي على الحطب</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ELDERLY -->
+            <div class="activity-card reveal">
+                <div class="activity-header elderly">
+                    <span class="activity-badge">كبار السن</span>
+                    <span class="activity-icon">👴</span>
+                    <h3 class="activity-title">ركن الأجداد</h3>
+                </div>
+                <div class="activity-body">
+                    <ul class="activity-list">
+                        <li><span>📻</span> استماع للقرآن والأناشيد</li>
+                        <li><span>🫖</span> جلسة شاي وقهوة مميزة</li>
+                        <li><span>📖</span> رواية ذكريات الأعياد</li>
+                        <li><span>🎮</span> ألعاب ذهنية خفيفة</li>
+                        <li><span>🌺</span> جلسة في الحديقة</li>
+                        <li><span>📱</span> مكالمات الأحباب</li>
+                        <li><span>🎁</span> هدايا خاصة وتكريم</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPETITIONS -->
+    <section class="section competitions-section" id="competitions">
+        <div class="section-header">
+            <span class="section-icon">🏆</span>
+            <h2 class="section-title">مسابقات العيد الكبرى</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">مسابقات ممتعة مع جوائز قيمة لجميع أفراد الأسرة</p>
+        </div>
+
+        <div class="competitions-grid">
+            <div class="competition-card reveal">
+                <div class="competition-number">1</div>
+                <span class="competition-emoji">🧠</span>
+                <h3 class="competition-title">مسابقة المعلومات الإسلامية</h3>
+                <p class="competition-desc">أسئلة عن الحج والأضحية وسيرة النبي إبراهيم عليه السلام وأحكام العيد</p>
+                <div class="competition-prize">🏅 جائزة: 200 ريال</div>
+                <div class="competition-age">جميع الأعمار</div>
+            </div>
+
+            <div class="competition-card reveal">
+                <div class="competition-number">2</div>
+                <span class="competition-emoji">📖</span>
+                <h3 class="competition-title">مسابقة حفظ القرآن</h3>
+                <p class="competition-desc">حفظ سورة الحج أو سورة الصافات مع التجويد والأداء الحسن</p>
+                <div class="competition-prize">🏅 جائزة: 300 ريال</div>
+                <div class="competition-age">6 سنوات فما فوق</div>
+            </div>
+
+            <div class="competition-card reveal">
+                <div class="competition-number">3</div>
+                <span class="competition-emoji">🎨</span>
+                <h3 class="competition-title">مسابقة الرسم والتلوين</h3>
+                <p class="competition-desc">ارسم أجمل لوحة تعبر عن فرحة العيد والأضحية</p>
+                <div class="competition-prize">🏅 جائزة: 150 ريال</div>
+                <div class="competition-age">4 - 12 سنة</div>
+            </div>
+
+            <div class="competition-card reveal">
+                <div class="competition-number">4</div>
+                <span class="competition-emoji">📝</span>
+                <h3 class="competition-title">مسابقة أجمل تعبير</h3>
+                <p class="competition-desc">اكتب موضوعاً عن "ماذا يعني لك عيد الأضحى" في 200 كلمة</p>
+                <div class="competition-prize">🏅 جائزة: 100 ريال</div>
+                <div class="competition-age">10 سنوات فما فوق</div>
+            </div>
+
+            <div class="competition-card reveal">
+                <div class="competition-number">5</div>
+                <span class="competition-emoji">📸</span>
+                <h3 class="competition-title">مسابقة التصوير</h3>
+                <p class="competition-desc">التقط أجمل صورة تعبر عن أجواء العيد وفرحة الأسرة</p>
+                <div class="competition-prize">🏅 جائزة: 150 ريال</div>
+                <div class="competition-age">13 سنة فما فوق</div>
+            </div>
+
+            <div class="competition-card reveal">
+                <div class="competition-number">6</div>
+                <span class="competition-emoji">🍳</span>
+                <h3 class="competition-title">مسابقة الطبخ</h3>
+                <p class="competition-desc">أعد أشهى طبق من لحم الأضحية بطريقة مبتكرة ومميزة</p>
+                <div class="competition-prize">🏅 جائزة: 250 ريال</div>
+                <div class="competition-age">الأمهات والبنات</div>
+            </div>
+
+            <div class="competition-card reveal">
+                <div class="competition-number">7</div>
+                <span class="competition-emoji">🎤</span>
+                <h3 class="competition-title">مسابقة الأناشيد</h3>
+                <p class="competition-desc">أداء أنشودة عن العيد بصوت جميل وأداء مميز</p>
+                <div class="competition-prize">🏅 جائزة: 100 ريال</div>
+                <div class="competition-age">جميع الأعمار</div>
+            </div>
+
+            <div class="competition-card reveal">
+                <div class="competition-number">8</div>
+                <span class="competition-emoji">💡</span>
+                <h3 class="competition-title">مسابقة الألغاز</h3>
+                <p class="competition-desc">حل 20 لغزاً ذكياً في أسرع وقت ممكن</p>
+                <div class="competition-prize">🏅 جائزة: 100 ريال</div>
+                <div class="competition-age">8 سنوات فما فوق</div>
+            </div>
+
+            <div class="competition-card reveal">
+                <div class="competition-number">9</div>
+                <span class="competition-emoji">⚽</span>
+                <h3 class="competition-title">البطولة الرياضية</h3>
+                <p class="competition-desc">دوري كرة قدم مصغر بين فرق العائلة مع تحكيم رسمي</p>
+                <div class="competition-prize">🏅 كأس البطولة + 200 ريال</div>
+                <div class="competition-age">الشباب والرجال</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUIZ SECTION -->
+    <section class="section quiz-section" id="quiz">
+        <div class="section-header">
+            <span class="section-icon">❓</span>
+            <h2 class="section-title">اختبر معلوماتك عن العيد</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">مسابقة تفاعلية ممتعة - هل تستطيع الإجابة على جميع الأسئلة؟</p>
+        </div>
+
+        <div class="quiz-container">
+            <div class="quiz-progress">
+                <span id="quizCurrent">1</span>
+                <div class="quiz-progress-bar">
+                    <div class="quiz-progress-fill" id="quizProgress" style="width: 10%"></div>
+                </div>
+                <span id="quizTotal">10</span>
+            </div>
+
+            <div id="quizContent">
+                <h3 class="quiz-question" id="quizQuestion"></h3>
+                <div class="quiz-options" id="quizOptions"></div>
+            </div>
+
+            <div class="quiz-result" id="quizResult">
+                <span class="quiz-result-icon" id="resultIcon">🏆</span>
+                <div class="quiz-score" id="quizScore">0/10</div>
+                <p id="resultMsg" style="margin-top:10px; font-size: 18px; color: var(--brown);"></p>
+                <button class="quiz-next-btn" onclick="restartQuiz()">🔄 إعادة المسابقة</button>
+            </div>
+
+            <button class="quiz-next-btn" id="nextBtn" onclick="nextQuestion()" style="display:none;">السؤال التالي ←</button>
+        </div>
+    </section>
+
+    <!-- FAMILY CHALLENGES -->
+    <section class="section challenge-section" id="challenges">
+        <div class="section-header">
+            <span class="section-icon">🎯</span>
+            <h2 class="section-title">تحديات العيد العائلية</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">أكمل التحديات واجمع النقاط مع عائلتك!</p>
+        </div>
+
+        <div class="challenge-grid">
+            <div class="challenge-card reveal" onclick="toggleChallenge(this)">
+                <span class="challenge-emoji">🤗</span>
+                <h4 class="challenge-title">عانق 10 أشخاص</h4>
+                <p class="challenge-desc">عانق 10 من أفراد عائلتك وقل لهم عيدكم مبارك</p>
+                <span class="challenge-points">⭐ 10 نقاط</span>
+            </div>
+            <div class="challenge-card reveal" onclick="toggleChallenge(this)">
+                <span class="challenge-emoji">📞</span>
+                <h4 class="challenge-title">اتصل بـ 5 أقارب</h4>
+                <p class="challenge-desc">اتصل بخمسة أقارب لم تتواصل معهم منذ فترة</p>
+                <span class="challenge-points">⭐ 15 نقاط</span>
+            </div>
+            <div class="challenge-card reveal" onclick="toggleChallenge(this)">
+                <span class="challenge-emoji">🍽️</span>
+                <h4 class="challenge-title">أعد طبقاً</h4>
+                <p class="challenge-desc">أعد طبقاً مميزاً من لحم الأضحية لعائلتك</p>
+                <span class="challenge-points">⭐ 20 نقاط</span>
+            </div>
+            <div class="challenge-card reveal" onclick="toggleChallenge(this)">
+                <span class="challenge-emoji">📖</span>
+                <h4 class="challenge-title">اقرأ 3 أجزاء</h4>
+                <p class="challenge-desc">اقرأ 3 أجزاء من القرآن خلال أيام العيد</p>
+                <span class="challenge-points">⭐ 30 نقاط</span>
+            </div>
+            <div class="challenge-card reveal" onclick="toggleChallenge(this)">
+                <span class="challenge-emoji">😊</span>
+                <h4 class="challenge-title">أسعد شخصاً</h4>
+                <p class="challenge-desc">قدم هدية مفاجئة لشخص لا يتوقعها</p>
+                <span class="challenge-points">⭐ 25 نقاط</span>
+            </div>
+            <div class="challenge-card reveal" onclick="toggleChallenge(this)">
+                <span class="challenge-emoji">📿</span>
+                <h4 class="challenge-title">1000 تسبيحة</h4>
+                <p class="challenge-desc">أكمل 1000 تسبيحة خلال أيام العيد الثلاثة</p>
+                <span class="challenge-points">⭐ 30 نقاط</span>
+            </div>
+            <div class="challenge-card reveal" onclick="toggleChallenge(this)">
+                <span class="challenge-emoji">🎁</span>
+                <h4 class="challenge-title">صدقة يومية</h4>
+                <p class="challenge-desc">تصدق كل يوم من أيام العيد ولو بمبلغ بسيط</p>
+                <span class="challenge-points">⭐ 20 نقاط</span>
+            </div>
+            <div class="challenge-card reveal" onclick="toggleChallenge(this)">
+                <span class="challenge-emoji">📸</span>
+                <h4 class="challenge-title">30 صورة ذكرى</h4>
+                <p class="challenge-desc">التقط 30 صورة تذكارية مع العائلة خلال العيد</p>
+                <span class="challenge-points">⭐ 15 نقاط</span>
+            </div>
+        </div>
+
+        <div class="scoreboard" id="scoreboard">
+            <h3 class="scoreboard-title">🏆 لوحة النتائج</h3>
+            <div class="score-item">
+                <span class="score-rank">🥇</span>
+                <span class="score-name" id="playerName">أنت</span>
+                <span class="score-points" id="totalPoints">0</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ADHKAR SECTION -->
+    <section class="section adhkar-section" id="adhkar">
+        <div class="section-header">
+            <span class="section-icon">📿</span>
+            <h2 class="section-title" style="color: var(--gold);">أذكار وأدعية العيد</h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="adhkar-container">
+            <div class="adhkar-card reveal">
+                <div class="adhkar-text">سُبْحَانَ اللهِ وَبِحَمْدِهِ</div>
+                <div class="adhkar-ref">من قالها 100 مرة حُطّت خطاياه وإن كانت مثل زبد البحر</div>
+                <div class="adhkar-counter">
+                    <button class="adhkar-count-btn" onclick="decrementCounter(0)">-</button>
+                    <span class="adhkar-count-display" id="counter0">0</span>
+                    <button class="adhkar-count-btn" onclick="incrementCounter(0)">+</button>
+                </div>
+            </div>
+            <div class="adhkar-card reveal">
+                <div class="adhkar-text">لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ</div>
+                <div class="adhkar-ref">له الملك وله الحمد وهو على كل شيء قدير - 10 مرات</div>
+                <div class="adhkar-counter">
+                    <button class="adhkar-count-btn" onclick="decrementCounter(1)">-</button>
+                    <span class="adhkar-count-display" id="counter1">0</span>
+                    <button class="adhkar-count-btn" onclick="incrementCounter(1)">+</button>
+                </div>
+            </div>
+            <div class="adhkar-card reveal">
+                <div class="adhkar-text">اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّد</div>
+                <div class="adhkar-ref">من صلى عليّ صلاة صلى الله عليه بها عشراً</div>
+                <div class="adhkar-counter">
+                    <button class="adhkar-count-btn" onclick="decrementCounter(2)">-</button>
+                    <span class="adhkar-count-display" id="counter2">0</span>
+                    <button class="adhkar-count-btn" onclick="incrementCounter(2)">+</button>
+                </div>
+            </div>
+            <div class="adhkar-card reveal">
+                <div class="adhkar-text">أَسْتَغْفِرُ اللهَ وَأَتُوبُ إِلَيْهِ</div>
+                <div class="adhkar-ref">من لزم الاستغفار جعل الله له من كل ضيق مخرجاً</div>
+                <div class="adhkar-counter">
+                    <button class="adhkar-count-btn" onclick="decrementCounter(3)">-</button>
+                    <span class="adhkar-count-display" id="counter3">0</span>
+                    <button class="adhkar-count-btn" onclick="incrementCounter(3)">+</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DUAS SECTION -->
+    <section class="section dua-section" id="duas">
+        <div class="section-header">
+            <span class="section-icon">🤲</span>
+            <h2 class="section-title">أدعية مختارة</h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="dua-carousel">
+            <div class="dua-card-carousel" id="duaCard">
+                <div class="dua-text" id="duaText"></div>
+                <div class="dua-source" id="duaSource"></div>
+            </div>
+            <div class="dua-nav">
+                <button class="dua-nav-btn" onclick="prevDua()">→</button>
+                <button class="dua-nav-btn" onclick="nextDua()">←</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- RECIPES -->
+    <section class="section recipes-section" id="recipes">
+        <div class="section-header">
+            <span class="section-icon">🍖</span>
+            <h2 class="section-title">مطبخ العيد</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">أشهى الأطباق من لحم الأضحية وحلويات العيد</p>
+        </div>
+
+        <div class="recipes-grid">
+            <div class="recipe-card reveal">
+                <span class="recipe-icon">🍖</span>
+                <h3 class="recipe-name">كبسة اللحم</h3>
+                <p class="recipe-desc">كبسة سعودية أصيلة بلحم الأضحية مع الأرز البسمتي والتوابل</p>
+                <span class="recipe-time">⏰ 90 دقيقة</span>
+            </div>
+            <div class="recipe-card reveal">
+                <span class="recipe-icon">🥩</span>
+                <h3 class="recipe-name">مشاوي مشكلة</h3>
+                <p class="recipe-desc">تشكيلة مشاوي من لحم الأضحية: كباب، ريش، كفتة</p>
+                <span class="recipe-time">⏰ 45 دقيقة</span>
+            </div>
+            <div class="recipe-card reveal">
+                <span class="recipe-icon">🍲</span>
+                <h3 class="recipe-name">هريسة اللحم</h3>
+                <p class="recipe-desc">هريسة لحم تقليدية مع القمح والسمن البلدي</p>
+                <span class="recipe-time">⏰ 120 دقيقة</span>
+            </div>
+            <div class="recipe-card reveal">
+                <span class="recipe-icon">🥘</span>
+                <h3 class="recipe-name">مندي اللحم</h3>
+                <p class="recipe-desc">مندي على الطريقة اليمنية بلحم الأضحية الطازج</p>
+                <span class="recipe-time">⏰ 150 دقيقة</span>
+            </div>
+            <div class="recipe-card reveal">
+                <span class="recipe-icon">🍰</span>
+                <h3 class="recipe-name">كعك العيد</h3>
+                <p class="recipe-desc">كعك وبسكويت العيد بالتمر والجوز والقرفة</p>
+                <span class="recipe-time">⏰ 60 دقيقة</span>
+            </div>
+            <div class="recipe-card reveal">
+                <span class="recipe-icon">🍮</span>
+                <h3 class="recipe-name">أم علي</h3>
+                <p class="recipe-desc">حلى أم علي بالمكسرات والقشطة والزبيب</p>
+                <span class="recipe-time">⏰ 40 دقيقة</span>
+            </div>
+            <div class="recipe-card reveal">
+                <span class="recipe-icon">🧆</span>
+                <h3 class="recipe-name">كفتة الأرز</h3>
+                <p class="recipe-desc">كفتة بالأرز وصلصة الطماطم في الفرن</p>
+                <span class="recipe-time">⏰ 75 دقيقة</span>
+            </div>
+            <div class="recipe-card reveal">
+                <span class="recipe-icon">☕</span>
+                <h3 class="recipe-name">قهوة العيد</h3>
+                <p class="recipe-desc">قهوة عربية مميزة بالزعفران والهيل مع التمر</p>
+                <span class="recipe-time">⏰ 15 دقيقة</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- GREETING CARDS -->
+    <section class="section greeting-section" id="greetings">
+        <div class="section-header">
+            <span class="section-icon">💌</span>
+            <h2 class="section-title">بطاقات تهنئة العيد</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">شارك أحبابك فرحة العيد بأجمل التهاني</p>
+        </div>
+
+        <div class="greeting-cards-grid">
+            <div class="greeting-card reveal">
+                <div class="greeting-card-bg">🐑</div>
+                <span class="greeting-card-emoji">🌙</span>
+                <p class="greeting-card-text">عيد أضحى مبارك<br>تقبّل الله منا ومنكم<br>صالح الأعمال</p>
+                <button class="greeting-share-btn" onclick="shareGreeting('عيد أضحى مبارك 🐑 تقبّل الله منا ومنكم صالح الأعمال')">📤 مشاركة</button>
+            </div>
+            <div class="greeting-card reveal">
+                <div class="greeting-card-bg">🕌</div>
+                <span class="greeting-card-emoji">✨</span>
+                <p class="greeting-card-text">كل عام وأنتم بخير<br>أعاده الله علينا وعليكم<br>بالخير واليمن والبركات</p>
+                <button class="greeting-share-btn" onclick="shareGreeting('كل عام وأنتم بخير ✨ أعاده الله علينا وعليكم بالخير واليمن والبركات 🕌')">📤 مشاركة</button>
+            </div>
+            <div class="greeting-card reveal">
+                <div class="greeting-card-bg">🤲</div>
+                <span class="greeting-card-emoji">🐑</span>
+                <p class="greeting-card-text">اللهم تقبل منا ومنكم<br>وجعلنا وإياكم<br>من عتقاء هذا اليوم</p>
+                <button class="greeting-share-btn" onclick="shareGreeting('اللهم تقبل منا ومنكم 🤲 وجعلنا وإياكم من عتقاء هذا اليوم المبارك 🐑')">📤 مشاركة</button>
+            </div>
+            <div class="greeting-card reveal">
+                <div class="greeting-card-bg">❤️</div>
+                <span class="greeting-card-emoji">👨‍👩‍👧‍👦</span>
+                <p class="greeting-card-text">بلّغكم الله العيد<br>وأنتم في أتم الصحة<br>والعافية والسعادة</p>
+                <button class="greeting-share-btn" onclick="shareGreeting('بلّغكم الله العيد 🌙 وأنتم في أتم الصحة والعافية والسعادة 👨‍👩‍👧‍👦')">📤 مشاركة</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- MEMORIES -->
+    <section class="section memories-section" id="memories">
+        <div class="section-header">
+            <span class="section-icon">📝</span>
+            <h2 class="section-title">دفتر ذكريات العيد</h2>
+            <div class="section-divider"></div>
+            <p class="section-subtitle">سجّل أجمل لحظاتك في هذا العيد المبارك</p>
+        </div>
+
+        <div class="memory-prompt">
+            <h3 style="color: var(--dark-green); margin-bottom: 10px;">✏️ ما أجمل لحظة في عيدك؟</h3>
+            <textarea class="memory-textarea" id="memoryInput" placeholder="اكتب ذكرياتك هنا... مثلاً: أجمل لحظة كانت عندما تجمعت العائلة كلها على مائدة واحدة 🥰"></textarea>
+            <button class="btn-primary" onclick="saveMemory()">💾 حفظ الذكرى</button>
+            <div class="memory-saved" id="memorySaved"></div>
+        </div>
+    </section>
+
+    <!-- TIPS SECTION -->
+    <section class="section tips-section" id="tips">
+        <div class="section-header">
+            <span class="section-icon">💡</span>
+            <h2 class="section-title">نصائح ذهبية للعيد</h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="tips-grid">
+            <div class="tip-card reveal">
+                <span class="tip-icon">🕐</span>
+                <h3 class="tip-title">التبكير لصلاة العيد</h3>
+                <p class="tip-text">جهّز ملابسك من الليل واضبط المنبه مبكراً. لا تفوّت أجر التبكير والتكبير</p>
+            </div>
+            <div class="tip-card reveal">
+                <span class="tip-icon">👗</span>
+                <h3 class="tip-title">أحسن الثياب</h3>
+                <p class="tip-text">البس أجمل ثيابك وتطيب. العيد مناسبة للفرح والتزين بما أحلّ الله</p>
+            </div>
+            <div class="tip-card reveal">
+                <span class="tip-icon">😊</span>
+                <h3 class="tip-title">ابتسم وانشر الفرح</h3>
+                <p class="tip-text">تبسمك في وجه أخيك صدقة. انشر البهجة بين الجميع وخاصة الأطفال وكبار السن</p>
+            </div>
+            <div class="tip-card reveal">
+                <span class="tip-icon">🤝</span>
+                <h3 class="tip-title">صِل رحمك</h3>
+                <p class="tip-text">لا تنسَ من انقطعت عنهم. مكالمة أو رسالة قد تصنع فرقاً كبيراً</p>
+            </div>
+            <div class="tip-card reveal">
+                <span class="tip-icon">💝</span>
+                <h3 class="tip-title">تذكّر المحتاجين</h3>
+                <p class="tip-text">وزّع من أضحيتك واطعم الفقراء. لا أجمل من إسعاد قلب محتاج يوم العيد</p>
+            </div>
+            <div class="tip-card reveal">
+                <span class="tip-icon">📱</span>
+                <h3 class="tip-title">قلل من الشاشات</h3>
+                <p class="tip-text">استمتع بالعيد حقيقياً مع عائلتك. قلل وقت الهاتف وعش اللحظة</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="footer">
+        <div class="footer-content">
+            <div class="footer-takbeer">
+                اللهُ أَكْبَرُ اللهُ أَكْبَرُ لَا إِلَهَ إِلَّا اللهُ<br>
+                اللهُ أَكْبَرُ اللهُ أَكْبَرُ وَلِلَّهِ الْحَمْدُ
+            </div>
+            <div class="footer-greeting">
+                🐑 كل عام وأنتم بخير 🌙<br>
+                تقبّل الله منّا ومنكم صالح الأعمال
+            </div>
+
+            <div class="footer-share">
+                <p>📤 شارك البرنامج مع عائلتك وأصدقائك</p>
+                <div class="share-buttons">
+                    <a href="https://wa.me/?text=🐑 برنامج عيد الأضحى المبارك - البرنامج الأسري المتكامل 🌙%0Aبرنامج عبادي وترفيهي ومسابقات لكل الأسرة%0A" target="_blank" class="share-btn whatsapp">📱 واتساب</a>
+                    <a href="https://twitter.com/intent/tweet?text=🐑 برنامج عيد الأضحى المبارك - البرنامج الأسري المتكامل 🌙" target="_blank" class="share-btn twitter">🐦 تويتر</a>
+                    <a href="https://t.me/share/url?url=&text=🐑 برنامج عيد الأضحى المبارك - البرنامج الأسري المتكامل 🌙" target="_blank" class="share-btn telegram">✈️ تيليجرام</a>
+                    <button class="share-btn copy" onclick="copyLink()">📋 نسخ الرابط</button>
+                </div>
+            </div>
+
+            <div class="footer-social">
+                <a href="#" title="واتساب">📱</a>
+                <a href="#" title="تويتر">🐦</a>
+                <a href="#" title="انستقرام">📷</a>
+                <a href="#" title="يوتيوب">🎬</a>
+            </div>
+
+            <div class="footer-copyright">
+                <p>🕌 برنامج عيد الأضحى المبارك ١٤٤٦هـ</p>
+                <p style="margin-top: 5px;">صُمم بـ ❤️ لإسعاد الأسرة المسلمة</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BACK TO TOP -->
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()">⬆️</button>
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast" id="toast">
+        <span id="toastIcon">✅</span>
+        <span id="toastMsg">تم بنجاح!</span>
+    </div>
+
+    <script>
+        // ===== LOADING SCREEN =====
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loadingScreen').classList.add('hidden');
+                launchConfetti();
+            }, 2000);
+        });
+
+        // ===== PARTICLES =====
+        function createParticles() {
+            const container = document.getElementById('particles');
+            const emojis = ['⭐', '🌙', '✨', '🐑', '🕌', '🌟', '💫', '🎉'];
+            
+            for (let i = 0; i < 20; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                particle.style.animationDuration = (Math.random() * 15 + 10) + 's';
+                particle.style.animationDelay = (Math.random() * 10) + 's';
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // ===== HERO STARS =====
+        function createStars() {
+            const container = document.getElementById('heroStars');
+            for (let i = 0; i < 80; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                star.style.animationDuration = (Math.random() * 2 + 1) + 's';
+                container.appendChild(star);
+            }
+        }
+        createStars();
+
+        // ===== CONFETTI =====
+        function launchConfetti() {
+            const container = document.getElementById('confetti');
+            const colors = ['#D4AF37', '#2E7D32', '#E91E63', '#FF9800', '#2196F3', '#9C27B0'];
+            
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const piece = document.createElement('div');
+                    piece.className = 'confetti-piece';
+                    piece.style.left = Math.random() * 100 + '%';
+                    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    piece.style.width = (Math.random() * 10 + 5) + 'px';
+                    piece.style.height = (Math.random() * 10 + 5) + 'px';
+                    piece.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                    container.appendChild(piece);
+                    
+                    setTimeout(() => piece.remove(), 5000);
+                }, i * 30);
+            }
+        }
+
+        // ===== NAVBAR =====
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            const backToTop = document.getElementById('backToTop');
+            
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+
+            // Active nav link
+            const sections = document.querySelectorAll('section[id]');
+            sections.forEach(section => {
+                const top = section.offsetTop - 100;
+                const bottom = top + section.offsetHeight;
+                const id = section.getAttribute('id');
+                const link = document.querySelector(`.nav-links a[href="#${id}"]`);
+                
+                if (link) {
+                    if (window.scrollY >= top && window.scrollY < bottom) {
+                        document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+                        link.classList.add('active');
+                    }
+                }
+            });
+
+            // Reveal animations
+            document.querySelectorAll('.reveal').forEach(el => {
+                const top = el.getBoundingClientRect().top;
+                if (top < window.innerHeight - 100) {
+                    el.classList.add('visible');
+                }
+            });
+        });
+
+        function toggleMobileMenu() {
+            document.getElementById('navLinks').classList.toggle('show');
+        }
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('show');
+            });
+        });
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ===== COUNTDOWN =====
+        function updateCountdown() {
+            // Eid Al Adha 2025 - June 7, 2025 (approximate)
+            const eidDate = new Date('2025-06-07T06:00:00');
+            const now = new Date();
+            const diff = eidDate - now;
+
+            if (diff > 0) {
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                document.getElementById('days').textContent = days.toString().padStart(2, '0');
+                document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+                document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+                document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+            } else {
+                document.getElementById('days').textContent = '🎉';
+                document.getElementById('hours').textContent = 'عيد';
+                document.getElementById('minutes').textContent = 'سعيد';
+                document.getElementById('seconds').textContent = '🐑';
+            }
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // ===== SCHEDULE TABS =====
+        function showDay(day) {
+            document.querySelectorAll('.schedule-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.schedule-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById('day' + day).classList.add('active');
+            event.target.classList.add('active');
+
+            // Re-trigger reveal animations
+            document.querySelectorAll('#day' + day + ' .reveal').forEach(el => {
+                el.classList.remove('visible');
+                setTimeout(() => el.classList.add('visible'), 100);
+            });
+        }
+
+        // ===== QUIZ =====
+        const quizData = [
+            {
+                q: "ما هو سبب تسمية عيد الأضحى بهذا الاسم؟",
+                options: ["نسبة لأضحية النبي إبراهيم عليه السلام", "نسبة لوقت الضحى", "نسبة لصلاة الضحى", "نسبة لشروق الشمس"],
+                correct: 0
+            },
+            {
+                q: "في أي يوم من ذي الحجة يكون عيد الأضحى؟",
+                options: ["التاسع", "العاشر", "الحادي عشر", "الثاني عشر"],
+                correct: 1
+            },
+            {
+                q: "من هو النبي الذي أُمر بذبح ابنه؟",
+                options: ["نوح عليه السلام", "موسى عليه السلام", "إبراهيم عليه السلام", "يعقوب عليه السلام"],
+                correct: 2
+            },
+            {
+                q: "ما هو الذبيح الذي فدى الله به إسماعيل؟",
+                options: ["بقرة", "كبش عظيم", "جمل", "ماعز"],
+                correct: 1
+            },
+            {
+                q: "كم عدد تكبيرات صلاة العيد في الركعة الأولى؟",
+                options: ["خمس تكبيرات", "ست تكبيرات", "سبع تكبيرات", "أربع تكبيرات"],
+                correct: 2
+            },
+            {
+                q: "ما حكم الأضحية في الإسلام؟",
+                options: ["فرض عين", "فرض كفاية", "سنة مؤكدة", "مستحب فقط"],
+                correct: 2
+            },
+            {
+                q: "كم عدد أيام التشريق؟",
+                options: ["يومان", "ثلاثة أيام", "أربعة أيام", "يوم واحد"],
+                correct: 1
+            },
+            {
+                q: "ما السنة في الأكل يوم عيد الأضحى؟",
+                options: ["الأكل قبل الصلاة", "عدم الأكل حتى الرجوع من الصلاة", "الصيام نصف اليوم", "الأكل في أي وقت"],
+                correct: 1
+            },
+            {
+                q: "ماذا يُسن قوله عند التهنئة بالعيد؟",
+                options: ["عيد مبارك فقط", "تقبّل الله منا ومنكم", "كل عام وأنتم بخير", "سنة سعيدة"],
+                correct: 1
+            },
+            {
+                q: "ما هي أيام التشريق؟",
+                options: ["8 و 9 و 10 ذي الحجة", "11 و 12 و 13 ذي الحجة", "10 و 11 و 12 ذي الحجة", "9 و 10 و 11 ذي الحجة"],
+                correct: 1
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = false;
+
+        function loadQuestion() {
+            const data = quizData[currentQuestion];
+            document.getElementById('quizQuestion').textContent = data.q;
+            document.getElementById('quizCurrent').textContent = currentQuestion + 1;
+            document.getElementById('quizProgress').style.width = ((currentQuestion + 1) / quizData.length * 100) + '%';
+            
+            const optionsContainer = document.getElementById('quizOptions');
+            optionsContainer.innerHTML = '';
+            
+            const letters = ['أ', 'ب', 'ج', 'د'];
+            data.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-option';
+                btn.innerHTML = `<span class="quiz-option-letter">${letters[i]}</span> ${opt}`;
+                btn.onclick = () => selectAnswer(i);
+                optionsContainer.appendChild(btn);
+            });
+            
+            answered = false;
+            document.getElementById('nextBtn').style.display = 'none';
+        }
+
+        function selectAnswer(index) {
+            if (answered) return;
+            answered = true;
+            
+            const options = document.querySelectorAll('.quiz-option');
+            const correct = quizData[currentQuestion].correct;
+            
+            if (index === correct) {
+                options[index].classList.add('correct');
+                score++;
+            } else {
+                options[index].classList.add('wrong');
+                options[correct].classList.add('correct');
+            }
+            
+            if (currentQuestion < quizData.length - 1) {
+                document.getElementById('nextBtn').style.display = 'inline-block';
+            } else {
+                setTimeout(showResult, 1000);
+            }
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            loadQuestion();
+        }
+
+        function showResult() {
+            document.getElementById('quizContent').style.display = 'none';
+            document.getElementById('nextBtn').style.display = 'none';
+            document.getElementById('quizResult').style.display = 'block';
+            document.getElementById('quizScore').textContent = `${score}/${quizData.length}`;
+            
+            let icon, msg;
+            if (score >= 9) { icon = '🏆'; msg = 'ممتاز! أنت عالم بأحكام العيد!'; }
+            else if (score >= 7) { icon = '🌟'; msg = 'رائع! معلوماتك جيدة جداً!'; }
+            else if (score >= 5) { icon = '👍'; msg = 'جيد! يمكنك التحسن أكثر!'; }
+            else { icon = '💪'; msg = 'حاول مرة أخرى وتعلم المزيد!'; }
+            
+            document.getElementById('resultIcon').textContent = icon;
+            document.getElementById('resultMsg').textContent = msg;
+            
+            if (score >= 7) launchConfetti();
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            document.getElementById('quizContent').style.display = 'block';
+            document.getElementById('quizResult').style.display = 'none';
+            loadQuestion();
+        }
+
+        loadQuestion();
+
+        // ===== ADHKAR COUNTER =====
+        const counters = [0, 0, 0, 0];
+        
+        function incrementCounter(index) {
+            counters[index]++;
+            document.getElementById('counter' + index).textContent = counters[index];
+            
+            if (counters[index] % 33 === 0) {
+                showToast('🎉', 'ماشاء الله! أكملت ' + counters[index] + ' مرة');
+            }
+        }
+
+        function decrementCounter(index) {
+            if (counters[index] > 0) {
+                counters[index]--;
+                document.getElementById('counter' + index).textContent = counters[index];
+            }
+        }
+
+        // ===== DUAS CAROUSEL =====
+        const duas = [
+            { text: "رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنتَ السَّمِيعُ الْعَلِيمُ", source: "سورة البقرة: 127" },
+            { text: "اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالآخِرَةِ", source: "رواه ابن ماجه" },
+            { text: "رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي رَبَّنَا وَتَقَبَّلْ دُعَاءِ", source: "سورة إبراهيم: 40" },
+            { text: "اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ", source: "رواه أبو داود" },
+            { text: "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ", source: "سورة الفرقان: 74" },
+            { text: "اللَّهُمَّ أَصْلِحْ لِي دِينِي وَدُنْيَايَ وَآخِرَتِي", source: "رواه مسلم" }
+        ];
+        
+        let currentDua = 0;
+
+        function showDua() {
+            document.getElementById('duaText').textContent = duas[currentDua].text;
+            document.getElementById('duaSource').textContent = duas[currentDua].source;
+        }
+
+        function nextDua() {
+            currentDua = (currentDua + 1) % duas.length;
+            showDua();
+        }
+
+        function prevDua() {
+            currentDua = (currentDua - 1 + duas.length) % duas.length;
+            showDua();
+        }
+
+        showDua();
+
+        // ===== CHALLENGES =====
+        let totalPoints = 0;
+
+        function toggleChallenge(card) {
+            card.classList.toggle('completed');
+            const pointsText = card.querySelector('.challenge-points').textContent;
+            const points = parseInt(pointsText.match(/\d+/)[0]);
+            
+            if (card.classList.contains('completed')) {
+                totalPoints += points;
+                showToast('⭐', 'أحسنت! +' + points + ' نقطة');
+            } else {
+                totalPoints -= points;
+            }
+            
+            document.getElementById('totalPoints').textContent = totalPoints;
+        }
+
+        // ===== MEMORIES =====
+        const memories = [];
+
+        function saveMemory() {
+            const input = document.getElementById('memoryInput');
+            const text = input.value.trim();
+            
+            if (text) {
+                memories.push(text);
+                input.value = '';
+                
+                const container = document.getElementById('memorySaved');
+                container.style.display = 'block';
+                
+                const item = document.createElement('div');
+                item.className = 'memory-item';
+                item.innerHTML = `<p>📝 ${text}</p><small style="color:#999;">${new Date().toLocaleString('ar')}</small>`;
+                container.prepend(item);
+                
+                showToast('💾', 'تم حفظ الذكرى بنجاح!');
+            }
+        }
+
+        // ===== GREETING SHARE =====
+        function shareGreeting(text) {
+            if (navigator.share) {
+                navigator.share({ text: text });
+            } else {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast('📋', 'تم نسخ التهنئة!');
+                });
+            }
+        }
+
+        // ===== COPY LINK =====
+        function copyLink() {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                showToast('📋', 'تم نسخ الرابط!');
+            });
+        }
+
+        // ===== TOAST =====
+        function showToast(icon, msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastIcon').textContent = icon;
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // ===== TAKBEER =====
+        let takbeerPlaying = false;
+
+        function toggleTakbeer() {
+            const btn = document.getElementById('takbeerBtn');
+            takbeerPlaying = !takbeerPlaying;
+            
+            if (takbeerPlaying) {
+                btn.textContent = '🔇 إيقاف التكبيرات';
+                btn.classList.add('playing');
+                showToast('🔊', 'التكبيرات تعمل الآن');
+            } else {
+                btn.textContent = '🔊 تشغيل التكبيرات';
+                btn.classList.remove('playing');
+            }
+        }
+
+        // ===== INITIAL REVEAL =====
+        setTimeout(() => {
+            document.querySelectorAll('.reveal').forEach(el => {
+                const top = el.getBoundingClientRect().top;
+                if (top < window.innerHeight) {
+                    el.classList.add('visible');
+                }
+            });
+        }, 2500);
+
+        // ===== SMOOTH SCROLL =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
